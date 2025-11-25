@@ -1,0 +1,17 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:8080",
+  "loginUser": "Frontend Test for Book Store app",
+  "loginPassword": "12345678abc",
+  "executionArgs": {
+    "projectName": "Book_Store_App",
+    "projectPath": "C:\\Users\\hp\\Desktop\\Cloned_Github_Repository\\Book_Store_App",
+    "testIds": [],
+    "additionalInstruction": "Please run comprehensive tests focusing on design issues, mobile responsiveness, UI/UX problems, and functionality gaps. Pay special attention to the admin dashboard design, mobile navigation, and overall user experience.",
+    "envs": {
+      "API_KEY": "sk-user-aFojBkvhqTdS4jvc2VwZJEs22K95h4Y79kq3js1q0Ch6j4acE1TSM6gJHNXjqhz6yLdLwi4EV-jB24pVrSGrT-qvMLVCe5DJGDkznCe3D_0f6BPOJGl0lv6gL3YcwLMqGzo"
+    }
+  }
+}

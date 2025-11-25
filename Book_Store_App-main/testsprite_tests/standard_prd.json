@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "project": "Ktabek Book Store",
+    "date": "2025-08-14",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "Ktabek Book Store is a professional, multi-language digital library platform offering a comprehensive catalog of physical and PDF books with integrated WhatsApp-based sales, real-time order and inventory management, a secure admin dashboard, and personalized user experiences.",
+  "core_goals": [
+    "Deliver a scalable, enterprise-grade digital book platform accessible globally.",
+    "Enable seamless multi-language and multi-currency support with Arabic, English, French, and MRU currency.",
+    "Provide a user-friendly browsing, searching, filtering, and book preview experience.",
+    "Integrate WhatsApp for direct sales communication and order management.",
+    "Offer a secure, role-based professional admin dashboard for business management.",
+    "Ensure mobile-first responsive design and accessibility compliance.",
+    "Implement AI-powered recommendations and personalized user experiences.",
+    "Maintain high-quality standards with comprehensive testing and performance optimizations."
+  ],
+  "key_features": [
+    "Multi-language support with professional API translations and RTL layout.",
+    "Complete book management with categories, 3D flip card displays, search with fuzzy matching and advanced filters.",
+    "WhatsApp integration for dynamic message generation and deep linking to facilitate user orders.",
+    "Order management system with tracking, history, status updates, confirmation, and invoicing.",
+    "Professional admin dashboard with authentication, role-based access, user and book management, and analytics.",
+    "Supabase real-time backend for authentication, CRUD operations, and data subscriptions.",
+    "Advanced UI components including mega menu, notifications, animated ratings, and responsive navigation.",
+    "Mobile-first design with offline capabilities and progressive web app features.",
+    "AI and ML powered features such as book recommendations and natural language search.",
+    "Comprehensive testing infrastructure including unit, performance, accessibility, and partial e2e testing."
+  ],
+  "user_flow_summary": [
+    "Users browse categorized books with the ability to search, filter by price, category, author, and format (physical/PDF).",
+    "Users preview books with sample modals and 3D flip card animations, viewing detailed information, ratings, and pricing formatted in MRU.",
+    "Users add books to wishlist or cart, then initiate purchase via WhatsApp dynamic message linking to business profile.",
+    "Users track their order status and review order history with options to reorder previously purchased books.",
+    "Admin users securely log into the admin dashboard with role-based access to manage books, users, orders, and view analytics.",
+    "Admin performs CRUD operations on the book catalog, manages categories and inventory, and configures business settings.",
+    "Users interact with the site in multiple languages (Arabic, English, French) with auto-detect and language switching, including RTL support for Arabic.",
+    "The system provides personalized book recommendations and reading goals based on AI-powered analytics and user preferences."
+  ],
+  "validation_criteria": [
+    "All core features function according to specifications across supported languages and currencies.",
+    "WhatsApp integration correctly generates dynamic messages and deep links for order communication.",
+    "Admin dashboard enforces authentication and role permissions with secure access.",
+    "Book search, filtering, and preview components respond with low latency and correct results.",
+    "Order management supports status tracking, history, and invoice generation accurately.",
+    "UI is fully responsive and accessible, passing ARIA guidelines and keyboard navigation tests.",
+    "Testing coverage exceeds 100% for core features with no critical bugs reported post-deployment.",
+    "Performance benchmarks include less than 2-second page load times and 99.9% uptime SLA.",
+    "Multi-language content displays correctly with proper RTL formatting for Arabic and formatting adaptations for each locale.",
+    "AI recommendations accurately reflect user reading behavior and preferences, enhancing engagement."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "React 18",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "React Router DOM",
+      "Fuse.js"
+    ],
+    "features": [
+      {
+        "name": "Multi-language Support",
+        "description": "Professional translation system with Arabic, English, and French support, RTL layout, and API-based translation",
+        "files": [
+          "src/contexts/TranslationContext.tsx",
+          "src/hooks/useTranslationContent.ts",
+          "src/lib/translation.ts",
+          "src/lib/translationContent.ts"
+        ]
+      },
+      {
+        "name": "Currency Management",
+        "description": "Multi-currency support with MRU as primary currency, price formatting, and currency conversion",
+        "files": [
+          "src/lib/currency.ts"
+        ]
+      },
+      {
+        "name": "Book Management System",
+        "description": "Complete book catalog with categories, search, filtering, and 3D flip card display",
+        "files": [
+          "src/pages/Books.tsx",
+          "src/pages/BookDetail.tsx",
+          "src/components/BookFlipCard.tsx",
+          "src/components/BookPreviewModal.tsx",
+          "src/lib/data.ts"
+        ]
+      },
+      {
+        "name": "Search and Filtering",
+        "description": "Advanced search with Fuse.js, autocomplete, category filtering, and price range selection",
+        "files": [
+          "src/components/SearchAutocomplete.tsx",
+          "src/components/PriceRangeSlider.tsx",
+          "src/components/PricingTable.tsx",
+          "src/lib/data.ts"
+        ]
+      },
+      {
+        "name": "WhatsApp Integration",
+        "description": "Dynamic message generation, deep linking, and business profile integration for order communication",
+        "files": [
+          "src/lib/database.ts"
+        ]
+      },
+      {
+        "name": "Order Management",
+        "description": "Complete order system with tracking, status updates, history, confirmation, and invoice generation",
+        "files": [
+          "src/pages/OrderHistory.tsx",
+          "src/components/OrderConfirmation.tsx",
+          "src/components/InvoiceReceipt.tsx",
+          "src/lib/database.ts"
+        ]
+      },
+      {
+        "name": "Admin Dashboard",
+        "description": "Professional admin interface with authentication, role-based access, book management, and analytics",
+        "files": [
+          "src/pages/AdminLogin.tsx",
+          "src/pages/AdminDashboard.tsx",
+          "src/pages/AdminBooks.tsx",
+          "src/components/AdminLayout.tsx"
+        ]
+      },
+      {
+        "name": "Database Services",
+        "description": "Supabase integration with real-time subscriptions, authentication, and CRUD operations",
+        "files": [
+          "src/lib/supabase.ts",
+          "src/lib/database.ts",
+          "database-schema.sql"
+        ]
+      },
+      {
+        "name": "Responsive Design",
+        "description": "Mobile-first responsive design with Tailwind CSS, adaptive layouts, and touch-friendly interfaces",
+        "files": [
+          "src/components/Header.tsx",
+          "src/components/MegaMenu.tsx",
+          "src/components/Footer.tsx",
+          "tailwind.config.ts"
+        ]
+      },
+      {
+        "name": "Navigation and Layout",
+        "description": "Header with navigation, breadcrumbs, mega menu, and responsive mobile navigation",
+        "files": [
+          "src/components/Header.tsx",
+          "src/components/MegaMenu.tsx",
+          "src/components/Breadcrumbs.tsx",
+          "src/App.tsx"
+        ]
+      },
+      {
+        "name": "User Interface Components",
+        "description": "Reusable UI components including notification bell, user menu, price display, and animated stars",
+        "files": [
+          "src/components/NotificationBell.tsx",
+          "src/components/UserMenu.tsx",
+          "src/components/PriceDisplay.tsx",
+          "src/components/AnimatedStars.tsx"
+        ]
+      },
+      {
+        "name": "Error Handling and Logging",
+        "description": "Comprehensive error handling, logging system, and safe operations",
+        "files": [
+          "src/lib/errorHandling.ts",
+          "src/lib/logger.ts",
+          "src/lib/safeOpen.ts"
+        ]
+      },
+      {
+        "name": "Testing Infrastructure",
+        "description": "Playwright E2E testing setup with comprehensive test coverage",
+        "files": [
+          "tests/app.spec.ts",
+          "playwright.config.ts",
+          "TEST_REPORT.md"
+        ]
+      }
+    ]
+  }
+}

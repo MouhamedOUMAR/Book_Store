@@ -1,0 +1,615 @@
+/* Beautiful Arabic Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+
+    /* Custom theme colors */
+    --hero-bg: 222.2 84% 4.9%;
+    --hero-text: 210 40% 98%;
+    --section-bg: 0 0% 100%;
+    --section-text: 222.2 84% 4.9%;
+    --card-bg: 0 0% 100%;
+    --card-shadow: 0 0% 0% / 0.1;
+    --gradient-from: 221.2 83.2% 53.3%;
+    --gradient-to: 262.1 83.3% 57.8%;
+  }
+
+  .dark {
+    /* Dark mode colors */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 217.2 32.6% 17.5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 217.2 32.6% 17.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+
+    /* Custom dark theme colors */
+    --hero-bg: 222.2 84% 4.9%;
+    --hero-text: 210 40% 98%;
+    --section-bg: 217.2 32.6% 17.5%;
+    --section-text: 210 40% 98%;
+    --card-bg: 217.2 32.6% 17.5%;
+    --card-shadow: 0 0% 0% / 0.3;
+    --gradient-from: 217.2 91.2% 59.8%;
+    --gradient-to: 262.1 83.3% 57.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Smooth transitions for theme changes */
+  * {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+}
+
+/* ========================================
+   🌟 ARABIC LANGUAGE & RTL SUPPORT
+   ======================================== */
+
+/* Arabic Font Families */
+.lang-ar {
+  font-family: 'Cairo', 'Amiri', 'Scheherazade New', 'Tahoma', 'Arial Unicode MS', sans-serif;
+}
+
+.lang-ar h1, .lang-ar h2, .lang-ar h3, .lang-ar h4, .lang-ar h5, .lang-ar h6 {
+  font-family: 'Cairo', 'Amiri', 'Scheherazade New', serif;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lang-ar .font-arabic-heading {
+  font-family: 'Amiri', 'Scheherazade New', serif;
+  font-weight: 700;
+}
+
+.lang-ar .font-arabic-body {
+  font-family: 'Cairo', 'Tahoma', sans-serif;
+  font-weight: 400;
+}
+
+.lang-ar .font-arabic-elegant {
+  font-family: 'Scheherazade New', 'Amiri', serif;
+  font-weight: 500;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  direction: rtl;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+[dir="rtl"] .pl-4 {
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+[dir="rtl"] .pr-4 {
+  padding-right: 0;
+  padding-left: 1rem;
+}
+
+/* Arabic Text Improvements */
+.lang-ar {
+  letter-spacing: 0;
+  word-spacing: 0.1em;
+}
+
+.lang-ar p, .lang-ar div, .lang-ar span {
+  line-height: 1.8;
+}
+
+.lang-ar .text-lg {
+  font-size: 1.2rem;
+}
+
+.lang-ar .text-xl {
+  font-size: 1.4rem;
+}
+
+.lang-ar .text-2xl {
+  font-size: 1.8rem;
+}
+
+.lang-ar .text-3xl {
+  font-size: 2.2rem;
+}
+
+.lang-ar .text-4xl {
+  font-size: 2.8rem;
+}
+
+.lang-ar .text-5xl {
+  font-size: 3.5rem;
+}
+
+/* Beautiful Arabic Button Styles */
+.lang-ar button, .lang-ar .btn {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Arabic Navigation Styles */
+.lang-ar nav a {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 500;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+}
+
+/* Legendary Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-5deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(102, 126, 234, 0.8);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out;
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dark mode specific improvements */
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+}
+
+.dark .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.dark .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* Improved focus states for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+}
+
+/* Smooth theme transition for images */
+img {
+  transition: opacity 0.3s ease;
+}
+
+.dark img {
+  opacity: 0.9;
+}
+
+.dark img:hover {
+  opacity: 1;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom shadows */
+.shadow-3xl {
+  box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* 3D Transform utilities */
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Focus states for accessibility */
+.focus-visible:focus-visible {
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #3B82F6;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Animation delays */
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .text-responsive {
+    font-size: 0.875rem;
+  }
+}
+
+/* Admin layout improvements */
+.admin-layout {
+  overflow: visible;
+}
+
+.admin-sidebar {
+  flex-shrink: 0;
+}
+
+.admin-main {
+  min-width: 0; /* Prevents flex item from overflowing */
+}
+
+/* Smooth transitions for admin components */
+.admin-transition {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Better scrollbar for admin panels */
+.admin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-scroll::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Admin Layout Fixes */
+.admin-layout {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+  background: #f9fafb !important;
+}
+
+.admin-main {
+  overflow-y: auto !important;
+  overflow-x: visible !important;
+}
+
+.admin-scroll {
+  overflow-y: auto !important;
+  overflow-x: visible !important;
+}
+
+/* Admin header should allow dropdowns to overflow */
+.admin-layout header {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+/* Ensure admin layout is above everything */
+.admin-layout .admin-sidebar {
+  z-index: 10000 !important;
+}
+
+/* Hide main site elements when admin is active */
+body.admin-mode {
+  overflow: hidden !important;
+}
+
+body.admin-mode header {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Ensure admin header remains visible when in admin mode */
+body.admin-mode .admin-layout header {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+
+body.admin-mode nav:not(.admin-layout nav) {
+  display: none !important;
+}
+
+body.admin-mode footer {
+  display: none !important;
+}
+
+body.admin-mode .breadcrumbs {
+  display: none !important;
+}
+
+/* Ensure main site elements are completely hidden */
+body.admin-mode > div > header,
+body.admin-mode > div > nav,
+body.admin-mode > div > footer {
+  display: none !important;
+}
+
+/* Make sure admin layout covers everything */
+body.admin-mode .admin-layout {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+}
+
+/* Admin layout dark mode support */
+body.admin-mode .admin-layout {
+  background: #f9fafb !important;
+}
+
+body.admin-mode.dark .admin-layout {
+  background: #111827 !important;
+}
+
+/* Comprehensive Admin Dark Mode Styles */
+body.admin-mode.dark {
+  /* Override any remaining light mode elements in admin */
+  color: #f9fafb;
+}
+
+body.admin-mode.dark .admin-layout * {
+  /* Ensure all admin elements respect dark mode */
+  border-color: #374151;
+}
+
+body.admin-mode.dark .admin-layout input,
+body.admin-mode.dark .admin-layout select,
+body.admin-mode.dark .admin-layout textarea {
+  background-color: #374151 !important;
+  border-color: #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+body.admin-mode.dark .admin-layout input:focus,
+body.admin-mode.dark .admin-layout select:focus,
+body.admin-mode.dark .admin-layout textarea:focus {
+  border-color: #3b82f6 !important;
+  ring-color: #3b82f6 !important;
+}
+
+body.admin-mode.dark .admin-layout table {
+  background-color: #1f2937 !important;
+}
+
+body.admin-mode.dark .admin-layout th {
+  background-color: #374151 !important;
+  color: #d1d5db !important;
+}
+
+body.admin-mode.dark .admin-layout td {
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+body.admin-mode.dark .admin-layout tr:hover {
+  background-color: #374151 !important;
+}
+
+/* Smooth theme transitions for admin */
+body.admin-mode .admin-layout * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+}
+
+/* Admin button styles */
+body.admin-mode.dark .admin-layout button {
+  background-color: #374151;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+
+body.admin-mode.dark .admin-layout button:hover {
+  background-color: #4b5563;
+}
+
+/* Admin link styles */
+body.admin-mode.dark .admin-layout a {
+  color: #60a5fa;
+}
+
+body.admin-mode.dark .admin-layout a:hover {
+  color: #93c5fd;
+}
+
+/* Force admin layout to be on top of everything */
+.admin-layout * {
+  position: relative;
+  z-index: inherit;
+}

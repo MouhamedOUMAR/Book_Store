@@ -1,0 +1,427 @@
+[
+  {
+    "id": "TC001",
+    "title": "Multi-language Support - Language Switching and RTL Verification",
+    "description": "Verify the application displays content correctly in Arabic, English, and French with accurate translations, proper RTL layout for Arabic, and language auto-detection and manual switching functioning as expected.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the home page with browser default language set to Arabic."
+      },
+      {
+        "type": "assertion",
+        "description": "Check the site content is displayed in Arabic with correct professional translations and RTL layout applied."
+      },
+      {
+        "type": "action",
+        "description": "Use the language switcher to select English."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all visible text updates to English with left-to-right layout."
+      },
+      {
+        "type": "action",
+        "description": "Switch language to French."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm all content is properly translated to French, maintaining left-to-right orientation."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Currency Management - MRU Display and Conversion Accuracy",
+    "description": "Ensure prices are formatted correctly in MRU currency by default with accurate currency conversions and display throughout the product listings, cart, and checkout flow.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Browse books in the catalog and note listed prices."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all prices are displayed in MRU currency format, with correct thousand separators and decimals."
+      },
+      {
+        "type": "action",
+        "description": "Change currency preferences if available."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm displayed prices update accurately to the new currency with correct conversion rates."
+      },
+      {
+        "type": "action",
+        "description": "Add a physical and a PDF book to cart."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cart shows the correct MRU price totals derived from respective book prices."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Book Catalog Browsing - Categories, Search, Filtering, and 3D Flip Card UI",
+    "description": "Validate users can browse books by category, perform fuzzy search with advanced filters (price, author, format), and use 3D flip card animations effectively to preview book details.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Access the books page and select a category from the mega menu."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm only books relevant to the selected category are displayed."
+      },
+      {
+        "type": "action",
+        "description": "Enter a keyword with common typos in the search box."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify search results include appropriately matched books using fuzzy matching."
+      },
+      {
+        "type": "action",
+        "description": "Apply filters for price range, author, and format (physical/PDF)."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm the displayed book list matches all active filter criteria."
+      },
+      {
+        "type": "action",
+        "description": "Hover over or tap on book flip cards."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that 3D flip card animations function smoothly and reveal accurate preview data on the flip side."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Book Preview Modal - Detailed Information and Ratings Display",
+    "description": "Ensure that clicking on a book triggers a preview modal showing detailed information, sample preview pages, star ratings with animations, price (MRU formatted), and correct book metadata.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Click on a book from the catalog."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the preview modal opens with a 3D sample preview, complete metadata, user ratings displayed with animated stars, and pricing in MRU."
+      },
+      {
+        "type": "action",
+        "description": "Navigate through the sample preview pages inside the modal."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm navigation is responsive and sample pages load correctly without errors."
+      },
+      {
+        "type": "action",
+        "description": "Close the preview modal."
+      },
+      {
+        "type": "assertion",
+        "description": "Validate the modal closes and focus returns to the book listing."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Wishlist and Cart Functionality with WhatsApp Dynamic Message Generation and Linking",
+    "description": "Verify users can add books to wishlist and cart, initiate purchase that dynamically generates WhatsApp message with correct order details and deep links to the business profile.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Add multiple books (physical and PDF) to the wishlist."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that wishlist updates correctly and persists across sessions if logged in."
+      },
+      {
+        "type": "action",
+        "description": "Move books from wishlist to cart."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm cart reflects all selected books with accurate pricing and quantity."
+      },
+      {
+        "type": "action",
+        "description": "Initiate purchase via the cart checkout button."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify WhatsApp message generated includes correctly formatted book details, quantities, prices, and a deep link to the store's WhatsApp business profile."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Order Management - Tracking, History, Status Updates, and Invoice Generation",
+    "description": "Test the full order lifecycle including placing an order, tracking status updates in real time, viewing order history, reordering previously purchased books, and generating invoices.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Place an order through the WhatsApp integration."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm the order is recorded in the system and accessible under user order history."
+      },
+      {
+        "type": "action",
+        "description": "Access order tracking page."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify real-time updates of order status (processing, shipped, delivered) are correctly displayed."
+      },
+      {
+        "type": "action",
+        "description": "Select a past order from order history and use reorder option."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure the reorder places the same books into the cart and initiates a new order workflow correctly."
+      },
+      {
+        "type": "action",
+        "description": "Generate and view the invoice for a completed order."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the invoice contains accurate order details, pricing, user info, and is formatted correctly for printing or saving."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Admin Dashboard - Authentication, Role-Based Access and Book Management CRUD",
+    "description": "Verify the admin dashboard allows secure login with authentication, enforces role-based permissions, and allows full CRUD operations on books, categories, and inventory management.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Attempt to access admin dashboard without login."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm access is denied and user is redirected to login page."
+      },
+      {
+        "type": "action",
+        "description": "Login with valid admin credentials."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access is granted and role permissions applied accordingly."
+      },
+      {
+        "type": "action",
+        "description": "Try to perform CRUD operations on books: create new book, edit existing, delete a book."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure all operations reflect in the system correctly with real-time updates in the catalog."
+      },
+      {
+        "type": "action",
+        "description": "Attempt restricted actions with a user role lacking permissions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access to restricted functions is blocked and appropriate error messages are shown."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Supabase Backend - Authentication, Real-time Data Subscription and CRUD Validation",
+    "description": "Test Supabase backend services including user authentication, real-time data updates via subscriptions, and CRUD operations' reliability and security.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Register a new user and confirm authentication login flow."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure user can authenticate successfully and session is maintained."
+      },
+      {
+        "type": "action",
+        "description": "Simulate adding, updating, and deleting books through API."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify database reflects the changes accurately and propagation to front-end UI happens in real-time."
+      },
+      {
+        "type": "action",
+        "description": "Open multiple client sessions to observe real-time data subscription updates on book catalog changes."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm all subscribed clients receive prompt and accurate update notifications."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Responsive Design and Accessibility Compliance",
+    "description": "Verify the platform is fully responsive on mobile, tablet, and desktop with layouts adapting correctly and ensuring accessibility compliance including ARIA roles, keyboard navigation, and screen reader support.",
+    "category": "ui",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the platform on devices/emulators with different screen sizes (mobile, tablet, desktop)."
+      },
+      {
+        "type": "assertion",
+        "description": "Check UI components respond correctly: mega menu collapses, navigation adapts, font sizes and buttons are usable."
+      },
+      {
+        "type": "action",
+        "description": "Navigate through the site using only keyboard input."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify focus indicators are visible, all interactive elements are accessible, and tab sequence is logical."
+      },
+      {
+        "type": "action",
+        "description": "Use a screen reader to navigate sample pages."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure ARIA attributes are present and content is properly conveyed by the screen reader."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Performance - Page Load Times and System Uptime",
+    "description": "Ensure all core pages load in less than 2 seconds under normal network conditions and system uptime meets or exceeds 99.9% SLA.",
+    "category": "performance",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform repeated page load tests on key pages: home, books catalog, book details, admin dashboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Measure and confirm load times are consistently under 2 seconds."
+      },
+      {
+        "type": "action",
+        "description": "Monitor system uptime and availability logs."
+      },
+      {
+        "type": "assertion",
+        "description": "Validate uptime metrics meet or exceed the 99.9% SLA over a defined test window."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "AI-powered Book Recommendations and Personalized Experiences",
+    "description": "Test AI-driven book recommendations and natural language search deliver personalized and relevant content based on user reading behavior and preferences.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate user browsing, rating, and purchasing patterns."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify recommendations update dynamically to reflect user interests."
+      },
+      {
+        "type": "action",
+        "description": "Perform natural language searches with varied query styles."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm search results are relevant and suggest recommended books aligned with user history."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Error Handling and Logging Mechanisms",
+    "description": "Verify comprehensive error handling is in place across all user flows, including input validation, backend errors, and unexpected failures with appropriate user notifications and logs generated.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Submit invalid or malicious input (e.g. invalid characters in search, empty required fields)."
+      },
+      {
+        "type": "assertion",
+        "description": "Check the system gracefully rejects with user-friendly error messages."
+      },
+      {
+        "type": "action",
+        "description": "Simulate backend failure during API calls."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify errors are caught, user notifications appear, and error details are logged for diagnostics."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Offline and Progressive Web App (PWA) Capabilities",
+    "description": "Validate offline mode functionality for browsing previously loaded content and PWA capabilities such as installation prompt, caching, and smooth recovery on reconnect.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Load book catalog and book previews while online."
+      },
+      {
+        "type": "action",
+        "description": "Switch device/network to offline mode."
+      },
+      {
+        "type": "assertion",
+        "description": "Check users can still browse cached data without errors."
+      },
+      {
+        "type": "action",
+        "description": "Test PWA installation prompt and add to home screen."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm the app runs smoothly as a standalone PWA after installation."
+      }
+    ]
+  }
+]
